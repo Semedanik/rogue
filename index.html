@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Рогалик на JavaScript</title>
+    <link
+      href="https://fonts.googleapis.com/css?family=Playfair+Display:400,400i|Tinos:400,400i&amp;subset=cyrillic"
+      rel="stylesheet"
+    />
+    <script src="index.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      html {
+        height: 100%;
+        margin: 0;
+        padding: 20px;
+      }
+      body {
+        background-color: #000000;
+        color: #ffffff;
+        font-family: "Tinos", serif;
+      }
+      h1 {
+        font-family: "Playfair Display";
+        font-size: 30px;
+        padding: 10px 0;
+        margin: 0;
+      }
+      .field-box {
+        border: 2px solid #d0d0d0;
+        float: left; /* Добавлено для корректного обтекания */
+      }
+      .field {
+        position: relative;
+      }
+      .field .tile {
+        position: absolute;
+        width: 25px;
+        height: 25px;
+        background-size: 100%;
+        background-repeat: no-repeat;
+        /* Базовый тайл пола. На него будут накладываться другие картинки */
+        background-image: url(images/tile-.png);
+        z-index: 5;
+      }
+      /* Классы для разных типов тайлов */
+      .tile.wall {
+        background-image: url(images/tile-W.png);
+      }
+      .tile.player {
+        background-image: url(images/tile-P.png);
+        z-index: 10;
+      }
+      .tile.enemy {
+        background-image: url(images/tile-E.png);
+        z-index: 10;
+      }
+      .tile.health-potion {
+        background-image: url(images/tile-HP.png);
+        z-index: 9;
+      }
+      .tile.sword {
+        background-image: url(images/tile-SW.png);
+        z-index: 9;
+      }
+
+      .tile .health-bar {
+        background-color: #ff0000;
+        z-index: 11;
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 3px;
+      }
+      .tile.player .health-bar {
+        background-color: #00ff00;
+      }
+      .cl {
+        clear: both;
+        display: block;
+      }
+      .game-message {
+        margin-top: 10px;
+        font-size: 24px;
+        color: #ffff00;
+        font-family: "Playfair Display";
+      }
+    </style>
+  </head>
+  <body>
+    <h1>РОГАЛИК EDDITION</h1>
+    <div class="field-box"><div class="field"></div></div>
+    <div class="cl"></div>
+    <div class="game-message"></div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var game = new Game();
+        game.init();
+      });
+    </script>
+  </body>
+</html>
